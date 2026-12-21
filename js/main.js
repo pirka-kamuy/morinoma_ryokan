@@ -72,7 +72,18 @@ function setupMenu() {
     openButton.setAttribute('aria-expanded', 'true');
   });
 
-  closeButton?.addEventListener('click', () => menu.close());
+  // 閉じるボタン：command 属性ですぐ閉じないよう preventDefault し、アニメーションしてから閉じる
+  closeButton?.addEventListener('click', (event) => {
+    event.preventDefault();
+    closeWithAnimation(menu);
+  });
+
+  // Esc キー：ブラウザがすぐ閉じる前に止めて、同じアニメーションで閉じる
+  // （ブラウザによっては止められないことがあり、その場合はアニメーションなしで閉じる）
+  menu.addEventListener('cancel', (event) => {
+    event.preventDefault();
+    closeWithAnimation(menu);
+  });
 
   menu.addEventListener('click', (event) => {
     const link = event.target.closest('a[href^="#"]');
@@ -82,7 +93,7 @@ function setupMenu() {
 
     event.preventDefault();
     pendingHash = hash;
-    menu.close();
+    closeWithAnimation(menu);
   });
 
   // 閉じるボタン・Esc・リンクのどれで閉じても、ここでまとめて後始末をする
@@ -95,6 +106,33 @@ function setupMenu() {
       pendingHash = null;
     }
   });
+}
+
+// メニューを右上の × に吸い込まれるように閉じる。アニメーションが終わってから dialog.close() する
+const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+
+function closeWithAnimation(dialog) {
+  if (!dialog.open || dialog.classList.contains('is-closing')) return;
+
+  if (reduceMotion.matches) {
+    dialog.close();
+    return;
+  }
+
+  const finish = () => {
+    clearTimeout(fallback);
+    dialog.removeEventListener('animationend', onEnd);
+    dialog.classList.remove('is-closing');
+    dialog.close();
+  };
+  const onEnd = (event) => {
+    if (event.target === dialog && event.animationName === 'menu-wipe-out') finish();
+  };
+  // animationend が来なかったときの保険
+  const fallback = setTimeout(finish, 800);
+
+  dialog.addEventListener('animationend', onEnd);
+  dialog.classList.add('is-closing');
 }
 
 // ページ内の移動。フラグメントの移動にすると、次の Tab の起点も移動先になる

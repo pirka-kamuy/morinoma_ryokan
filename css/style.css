@@ -101,6 +101,13 @@
     /* ヘッダー */
     --header-height: 3.5rem;
 
+    /* ハンバーガーボタン */
+    --menu-button-size: 2.75rem;    /* 押せる範囲 44px */
+    --menu-button-inset: 0.5rem;    /* 画面の右端からの距離 */
+    --menu-bar-width: 1.375rem;     /* 線の長さ 22px */
+    --menu-bar-thickness: 1.5px;
+    --menu-bar-gap: 7px;
+
     --content-width: 60rem;
     --duration-colorize: 4s;
   }
@@ -322,6 +329,7 @@
   .header__actions {
     display: flex;
     align-items: stretch;
+    gap: 0.25rem;
     margin-inline-start: auto;
     align-self: stretch;
   }
@@ -348,33 +356,43 @@
     }
   }
 
+  /* 線だけのハンバーガーボタン。色はヘッダーの文字色に合わせて白／濃いグレーに切り替わる */
   .header__menu-button {
     position: relative;
-    inline-size: 3.75rem;
-    min-block-size: 2.75rem;
-    color: var(--color-dark);
-    background-color: #fff;
-    --color-focus: #0b57d0;
+    inline-size: var(--menu-button-size);
+    min-block-size: var(--menu-button-size);
+    color: inherit;
 
     &:focus-visible {
       outline-offset: -4px;
     }
   }
 
-  .header__menu-bar {
+  .header__menu-bar,
+  .menu__close-bar {
     position: absolute;
-    inset-inline: 0.875rem;
-    block-size: 2px;
+    inset-block-start: 50%;
+    inset-inline-start: 50%;
+    inline-size: var(--menu-bar-width);
+    block-size: var(--menu-bar-thickness);
+    margin-block-start: calc(var(--menu-bar-thickness) / -2);
+    margin-inline-start: calc(var(--menu-bar-width) / -2);
     background-color: currentColor;
-    border-radius: 2px;
+    border-radius: 1px;
   }
 
   .header__menu-bar:nth-of-type(1) {
-    inset-block-start: calc(50% - 6px);
+    transform: translateY(calc(var(--menu-bar-gap) * -1));
   }
 
-  .header__menu-bar:nth-of-type(2) {
-    inset-block-start: calc(50% + 4px);
+  .header__menu-bar:nth-of-type(3) {
+    transform: translateY(var(--menu-bar-gap));
+  }
+
+  @media (width <= 1050px) {
+    .header__actions {
+      padding-inline-end: var(--menu-button-inset);
+    }
   }
 
   @media (width > 1050px) {
@@ -635,7 +653,7 @@
     padding: clamp(1.5rem, 4vw, 2.5rem);
     color: #fff;
     background-color: var(--color-menu-bg);
-    border: clamp(0.625rem, 2vw, 1.25rem) solid var(--color-menu-frame);
+    border: clamp(0.5rem, 1.5vw, 1rem) solid var(--color-menu-frame);
     font-size: var(--font-size-base);
     --color-focus: #ffffff;
   }
@@ -650,33 +668,32 @@
     background-color: rgb(0 0 0 / 0.4);
   }
 
+  /* ヘッダーのハンバーガーボタンとまったく同じ位置に重ね、三本線から × に変形したように見せる */
   .menu__close {
-    position: absolute;
+    position: fixed;
+    z-index: 1;
     inset-block-start: 0;
-    inset-inline-end: 0;
-    inline-size: 3.75rem;
-    block-size: 3.5rem;
-    color: var(--color-dark);
-    background-color: #fff;
-    --color-focus: #0b57d0;
+    inset-inline-end: var(--menu-button-inset);
+    inline-size: var(--menu-button-size);
+    block-size: calc(var(--header-height) - 1px);
+    color: #fff;
 
     &:focus-visible {
       outline-offset: -4px;
     }
   }
 
-  .menu__close-bar {
-    position: absolute;
-    inset-block-start: calc(50% - 1px);
-    inset-inline: 0.875rem;
-    block-size: 2px;
-    background-color: currentColor;
-    border-radius: 2px;
-    rotate: 45deg;
+  /* × の形（JS なし・動きを減らす設定ではこの形のまま） */
+  .menu__close-bar:nth-of-type(1) {
+    transform: rotate(45deg);
   }
 
   .menu__close-bar:nth-of-type(2) {
-    rotate: -45deg;
+    opacity: 0;
+  }
+
+  .menu__close-bar:nth-of-type(3) {
+    transform: rotate(-45deg);
   }
 
   .menu__body {
@@ -749,9 +766,119 @@
     }
   }
 
+  /* ---------- menu の開閉アニメーション（JS が動くときだけ） ----------
+     開く：45度の斜めの線が右上から左下へ進んでメニューを広げる
+     閉じる：中身を消してから、右上の × に吸い込まれるように縮む */
   @media (prefers-reduced-motion: no-preference) {
-    .menu[open] {
-      animation: fade-in 0.25s ease;
+    .js .menu[open] {
+      animation: menu-wipe-in 0.5s cubic-bezier(0.65, 0, 0.35, 1) both;
+    }
+
+    .js .menu[open]::backdrop {
+      animation: fade-in 0.5s ease both;
+    }
+
+    .js .menu[open] > :not(.menu__close) {
+      animation: fade-in 0.3s ease 0.35s both;
+    }
+
+    .js .menu[open] .menu__close-bar:nth-of-type(1) {
+      animation: menu-bar-top-to-x 0.3s ease both;
+    }
+
+    .js .menu[open] .menu__close-bar:nth-of-type(2) {
+      animation: menu-bar-middle-out 0.3s ease both;
+    }
+
+    .js .menu[open] .menu__close-bar:nth-of-type(3) {
+      animation: menu-bar-bottom-to-x 0.3s ease both;
+    }
+
+    .js .menu.is-closing {
+      pointer-events: none;
+      animation: menu-wipe-out 0.4s cubic-bezier(0.65, 0, 0.35, 1) 0.1s both;
+    }
+
+    .js .menu.is-closing::backdrop {
+      animation: fade-out 0.5s ease both;
+    }
+
+    .js .menu.is-closing > :not(.menu__close) {
+      animation: fade-out 0.15s ease both;
+    }
+
+    .js .menu.is-closing .menu__close-bar:nth-of-type(1) {
+      animation: menu-bar-top-to-x 0.3s ease reverse both;
+    }
+
+    .js .menu.is-closing .menu__close-bar:nth-of-type(2) {
+      animation: menu-bar-middle-out 0.3s ease reverse both;
+    }
+
+    .js .menu.is-closing .menu__close-bar:nth-of-type(3) {
+      animation: menu-bar-bottom-to-x 0.3s ease reverse both;
+    }
+  }
+
+  /* 斜めの辺は (右端からの距離 + 上端からの距離) が一定の線。縦横同じ長さで動かして45度を保つ。
+     画面の幅＋高さぶん進むと、ちょうど左下の角まで覆う */
+  @keyframes menu-wipe-in {
+    from {
+      clip-path: polygon(100% 0, 100% 0, 100% 0);
+    }
+    to {
+      clip-path: polygon(100% 0, calc(100% - 100vw - 100vh) 0, 100% calc(100vw + 100vh));
+    }
+  }
+
+  @keyframes menu-wipe-out {
+    from {
+      clip-path: polygon(100% 0, calc(100% - 100vw - 100vh) 0, 100% calc(100vw + 100vh));
+    }
+    to {
+      clip-path: polygon(100% 0, 100% 0, 100% 0);
+    }
+  }
+
+  @keyframes fade-out {
+    to {
+      opacity: 0;
+    }
+  }
+
+  @keyframes menu-bar-top-to-x {
+    from {
+      transform: translateY(calc(var(--menu-bar-gap) * -1)) rotate(0);
+    }
+    50% {
+      transform: translateY(0) rotate(0);
+    }
+    to {
+      transform: translateY(0) rotate(45deg);
+    }
+  }
+
+  @keyframes menu-bar-middle-out {
+    from {
+      opacity: 1;
+      transform: scaleX(1);
+    }
+    50%,
+    to {
+      opacity: 0;
+      transform: scaleX(0);
+    }
+  }
+
+  @keyframes menu-bar-bottom-to-x {
+    from {
+      transform: translateY(var(--menu-bar-gap)) rotate(0);
+    }
+    50% {
+      transform: translateY(0) rotate(0);
+    }
+    to {
+      transform: translateY(0) rotate(-45deg);
     }
   }
 
@@ -876,6 +1003,10 @@
 
     &:hover {
       color: var(--color-text-strong);
+    }
+
+    /* 下線は「もっと見る」の文字だけに付け、矢印には付けない */
+    &:hover .more-link__text {
       text-decoration: underline;
     }
 
