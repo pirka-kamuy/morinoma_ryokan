@@ -65,8 +65,10 @@ function setupMenu() {
   const closeButton = menu.querySelector('.menu__close');
   let pendingHash = null;
 
+  // ボタンには HTML の command 属性も付けてあり、JS がなくても開閉できる。
+  // JS が動くときは先にここで開くので、command 属性の動作は何もしない
   openButton.addEventListener('click', () => {
-    menu.showModal();
+    if (!menu.open) menu.showModal();
     openButton.setAttribute('aria-expanded', 'true');
   });
 

@@ -189,7 +189,7 @@
     position: fixed;
     inset: 0;
     background:
-      linear-gradient(to bottom, rgb(0 0 0 / 0.6), rgb(0 0 0 / 0.3) 4.5rem, rgb(0 0 0 / 0) 10rem),
+      linear-gradient(to bottom, rgb(0 0 0 / 0.7), rgb(0 0 0 / 0.4) 4.5rem, rgb(0 0 0 / 0) 10rem),
       linear-gradient(to top, rgb(0 0 0 / 0.55), rgb(0 0 0 / 0) 60%);
     pointer-events: none;
   }
@@ -465,6 +465,7 @@
 
   .footer__link {
     display: inline-flex;
+    min-inline-size: 1.5rem;
     align-items: center;
     gap: 0.3em;
     min-block-size: 1.75rem;

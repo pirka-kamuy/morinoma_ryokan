@@ -65,7 +65,7 @@
 
       <div class="header__actions">
         <a class="header__reserve" href="#">ご予約 / 料金<span class="visually-hidden">（外部サイト）</span></a>
-        <button class="header__menu-button" type="button" aria-controls="menu" aria-expanded="false">
+        <button class="header__menu-button" type="button" aria-controls="menu" aria-expanded="false" commandfor="menu" command="show-modal">
           <span class="header__menu-bar" aria-hidden="true"></span>
           <span class="header__menu-bar" aria-hidden="true"></span>
           <span class="visually-hidden">メニューを開く</span>
@@ -74,7 +74,7 @@
     </div>
 
     <dialog class="menu" id="menu" aria-label="メニュー">
-      <button class="menu__close" type="button">
+      <button class="menu__close" type="button" commandfor="menu" command="close">
         <span class="menu__close-bar" aria-hidden="true"></span>
         <span class="menu__close-bar" aria-hidden="true"></span>
         <span class="visually-hidden">メニューを閉じる</span>
@@ -228,7 +228,7 @@
           </g>
           <!-- 川 -->
           <path d="M-10 92 C 120 60, 220 140, 340 104 S 540 54, 650 96" fill="none" stroke="#bccfd8" stroke-width="40"/>
-          <text class="map__label map__label--river" x="560" y="56" fill="#55707c">日向川</text>
+          <text class="map__label map__label--river" x="560" y="56" fill="#2f4852">日向川</text>
           <!-- 道路 -->
           <g stroke="#ffffff" stroke-linecap="square" fill="none">
             <path d="M0 300 H640" stroke-width="24"/>
