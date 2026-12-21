@@ -12,7 +12,8 @@
   <meta property="og:type" content="website">
   <meta property="og:image" content="images/hero-bed.jpg">
   <link rel="stylesheet" href="css/style.css">
-  <script type="module" src="js/main.js"></script>
+  <!-- file:// で開いたときなど、JS が読み込めなかったら演出用の .js を外して通常表示にする -->
+  <script type="module" src="js/main.js" onerror="document.documentElement.classList.remove('js')"></script>
 </head>
 <body id="top">
   <a class="skip-link" href="#main">本文へスキップ</a>
