@@ -54,6 +54,18 @@ function setupColorize() {
 }
 
 /* ---------------------------------------------------------
+   2b. トップへ戻る矢印：画面に入るたびに数回動かす（止まるまでは CSS で5秒以内）
+   --------------------------------------------------------- */
+function setupToTopArrow() {
+  const arrow = document.querySelector('.footer__to-top');
+  if (!arrow) return;
+
+  new IntersectionObserver(([entry]) => {
+    arrow.classList.toggle('is-bouncing', entry.isIntersecting);
+  }).observe(arrow);
+}
+
+/* ---------------------------------------------------------
    3. ハンバーガーメニュー（<dialog>）
    6. メニュー内のページ内リンクは、閉じてから移動する
    --------------------------------------------------------- */
@@ -196,6 +208,7 @@ function setupDummyLinks() {
 
 setupHeader();
 setupColorize();
+setupToTopArrow();
 setupMenu();
 setupLang();
 setupDummyLinks();
