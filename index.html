@@ -1,251 +1,324 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-<meta charset="UTF-8">
-<title>杜の間ryokan nihonashi</title>
-<link href="./css/reset.css" rel="stylesheet">
-<link href="./css/style.css" rel="stylesheet">
-<link href="./css/app.css" rel="stylesheet">
-<link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.15.4/css/all.css">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
-<script type="text/javascript" src="https://ajax.googleapis.com/ajax/libs/jquery/1.9.1/jquery.min.js"></script>
-<script type='text/javascript' src="javascriput/index.js"></script>
+  <meta charset="UTF-8">
+  <script>document.documentElement.classList.add('js')</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>杜の間ryokan hinatabashi</title>
+  <meta name="description" content="奥日向橋の非日常。茶室空間を現代へと昇華させた、伝統とモダンがとけあう全10室の旅館「杜の間ryokan」。藤京メトロ金座線・東雲線 日向橋駅から徒歩10分。">
+  <meta name="theme-color" content="#ffffff">
+  <meta property="og:title" content="杜の間ryokan hinatabashi">
+  <meta property="og:description" content="奥日向橋の非日常。茶室空間を現代へと昇華させた、全10室の旅館。">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="images/hero-bed.jpg">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="js/main.js"></script>
 </head>
 <body id="top">
-    <header class="l-header">
-        <div class="l-header__inner">
-            <div class="l-header__nav">
-                <img class="l-header__img js-appear" src="./images/logo_black.jpg">
-                <ul class="l-header__navList">
-                    <li class="l-header__navItem">
-                        <div class="l-header__navLink"><a>About</a></div>
-                        <div class="l-header__navLink"><a>Stay</a></div>
-                        <div class="l-header__navLink"><a>Eat</a></div>
-                        <div class="l-header__navLink"><a>Relax</a></div>
-                        <div class="l-header__navLink"><a>Access</a></div>
-                        <div class="l-header__navLink"><a>Recruit</a></div>
-                        <div class="l-header__navLink"><a>杜の間ニゴウ</a></div>
-                    </li>
-                </ul>
-                <div class="l-header__navLang js-triangle">
-                    <dl class="l-header__langList">
-                        <dt>JP</dt>
-                        <dd class="l-header__listBox">
-                            <ul>
-                                <li>
-                                    <span>JP</span>
-                                </li>
-                                <li>
-                                    <a>EN</a>
-                                </li>
-                            </ul>
-                        </dd>
-                    </dl>
-                </div>
-                <div class="l-header__btn">
-                    <div class="l-header__textBox">
-                        <p class="l-header__text">ご予約/料金</p>
-                    </div>
-                    <div class="l-header__boarder">
-                        <span></span>
-                        <span></span>
-                    </div>
-                </div>
-                <nav class="l-header__menu">
-                    <div class="l-header__menuBox1">
-                        <div class="l-header__box1">
-                            <div class="l-header__boxInner">
-                                <div><a>About</a></div>
-                                <div><a>Stay</a></div>
-                                <div><a>Eat</a></div>
-                                <div><a>Relax</a></div>
-                            </div>
-                            <div class="l-header__boxInner">
-                                <div><a>News</a></div>
-                                <div><a>Access</a></div>
-                                <div><a>杜の間ニゴウ</a></div>
-                            </div>
-                            <div class="l-header__boxInner">
-                                <div><a>ご予約 / 料金</a><i class="far fa-clone"></i></div>
-                            </div>
-                        </div>
-                        <div class="l-header__box2">
-                            <div><a>お問い合わせ</a></div>
-                            <div><a>プライバシーポリシー</a></div>
-                            <div><a>Recruit</a></div>
-                        </div>
-                    </div>
-                    <div class="l-header__menuBox2">
-                        <div>
-                            <p class="l-header__menuText"><a>English</a>/<a>Japanese</a></p>
-                        </div>
-                        <div>
-                            <span><i class="fab fa-instagram"></i></span>
-                        </div>
-                    </div>
-                </nav>
-            </div>
+  <a class="skip-link" href="#main">本文へスキップ</a>
+
+  <!-- 繰り返し使うアイコン -->
+  <svg class="icon-sprite" aria-hidden="true" focusable="false">
+    <symbol id="icon-house" viewBox="0 0 24 24">
+      <path d="M12 2.5a1.4 1.4 0 0 1 .95.37l9.2 8.3a1 1 0 0 1-.67 1.74H20v7.6A2 2 0 0 1 18 22.5H6a2 2 0 0 1-2-2v-7.6H2.52a1 1 0 0 1-.67-1.74l9.2-8.3A1.4 1.4 0 0 1 12 2.5Zm-1.6 11.4v3.2h3.2v-3.2Z" fill="currentColor" fill-rule="evenodd"/>
+    </symbol>
+    <symbol id="icon-external" viewBox="0 0 24 24">
+      <path d="M8 3h11a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Zm0 2v11h11V5ZM3 8h1.5v11.5H16V21H5a2 2 0 0 1-2-2Z" fill="currentColor"/>
+    </symbol>
+  </svg>
+
+  <header class="masthead">
+    <div class="header">
+      <a class="header__logo" href="#top" tabindex="-1" aria-hidden="true">
+        <svg class="header__logo-icon" width="40" height="40" aria-hidden="true" focusable="false"><use href="#icon-house"/></svg>
+      </a>
+
+      <nav class="header__nav" aria-label="メイン">
+        <ul class="header__nav-list">
+          <li class="header__nav-item"><a class="header__nav-link" href="#concept">About</a></li>
+          <li class="header__nav-item"><a class="header__nav-link" href="#stay">Stay</a></li>
+          <li class="header__nav-item"><a class="header__nav-link" href="#eat">Eat</a></li>
+          <li class="header__nav-item"><a class="header__nav-link" href="#relax">Relax</a></li>
+          <li class="header__nav-item"><a class="header__nav-link" href="#access">Access</a></li>
+          <li class="header__nav-item"><a class="header__nav-link" href="#">Recruit</a></li>
+          <li class="header__nav-item"><a class="header__nav-link" href="#nigou">杜の間ニゴウ</a></li>
+        </ul>
+      </nav>
+
+      <div class="lang">
+        <button class="lang__toggle" type="button" aria-expanded="false" aria-controls="lang-list">
+          JP<span class="visually-hidden">：言語を選択</span>
+        </button>
+        <ul class="lang__list" id="lang-list">
+          <li class="lang__item"><a class="lang__link" href="#" aria-current="true">JP</a></li>
+          <li class="lang__item"><a class="lang__link" href="#" lang="en" hreflang="en">EN</a></li>
+        </ul>
+      </div>
+
+      <div class="header__actions">
+        <a class="header__reserve" href="#">ご予約 / 料金<span class="visually-hidden">（外部サイト）</span></a>
+        <button class="header__menu-button" type="button" aria-controls="menu" aria-expanded="false">
+          <span class="header__menu-bar" aria-hidden="true"></span>
+          <span class="header__menu-bar" aria-hidden="true"></span>
+          <span class="visually-hidden">メニューを開く</span>
+        </button>
+      </div>
+    </div>
+
+    <dialog class="menu" id="menu" aria-label="メニュー">
+      <button class="menu__close" type="button">
+        <span class="menu__close-bar" aria-hidden="true"></span>
+        <span class="menu__close-bar" aria-hidden="true"></span>
+        <span class="visually-hidden">メニューを閉じる</span>
+      </button>
+      <div class="menu__body">
+        <div class="menu__primary">
+          <ul class="menu__list">
+            <li><a class="menu__link" href="#concept">About</a></li>
+            <li><a class="menu__link" href="#stay">Stay</a></li>
+            <li><a class="menu__link" href="#eat">Eat</a></li>
+            <li><a class="menu__link" href="#relax">Relax</a></li>
+          </ul>
+          <ul class="menu__list">
+            <li><a class="menu__link" href="#">News</a></li>
+            <li><a class="menu__link" href="#access">Access</a></li>
+            <li><a class="menu__link" href="#nigou">杜の間ニゴウ</a></li>
+          </ul>
+          <ul class="menu__list">
+            <li>
+              <a class="menu__link" href="#">ご予約 / 料金<svg class="icon icon--external" width="16" height="16" aria-hidden="true" focusable="false"><use href="#icon-external"/></svg><span class="visually-hidden">（外部サイト）</span></a>
+            </li>
+          </ul>
         </div>
-    </header>
-    <main class="l-main">
-        <div class="l-main__img">
-            <div class="l-main__imgBox"></div>
-            <div class="l-main__logoBox">
-                <a>
-                    <img class="l-main__logoImg" src="./images/header_img.jpg">
-                </a>
-            </div>
-            <div class="l-main__arrow">
-                <a><img class="l-main__arrowImg" src="./images/arrow_down.jpg"></a>
-            </div>
+        <ul class="menu__secondary">
+          <li><a class="menu__link menu__link--sub" href="#">お問い合わせ</a></li>
+          <li><a class="menu__link menu__link--sub" href="#">プライバシーポリシー</a></li>
+          <li><a class="menu__link menu__link--sub" href="#">Recruit</a></li>
+        </ul>
+      </div>
+      <div class="menu__footer">
+        <ul class="menu__lang">
+          <li><a class="menu__link" href="#" lang="en" hreflang="en">English</a></li>
+          <li><a class="menu__link" href="#" aria-current="true">Japanese</a></li>
+        </ul>
+        <a class="menu__sns" href="#" aria-label="Instagram">
+          <svg class="icon icon--sns" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/>
+            <circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/>
+            <circle cx="17.3" cy="6.7" r="1.2" fill="currentColor"/>
+          </svg>
+        </a>
+      </div>
+    </dialog>
+
+    <div class="hero">
+      <img class="hero__image" src="images/hero-bed.jpg" alt="" width="640" height="427" fetchpriority="high">
+      <h1 class="hero__logo">
+        <a class="hero__logo-link" href="#">
+          <img class="hero__logo-image" src="images/logo-hero.png" alt="杜の間ryokan" width="664" height="1176">
+        </a>
+      </h1>
+      <a class="hero__arrow" href="#concept">
+        <svg class="hero__arrow-icon" width="16" height="72" viewBox="0 0 16 72" aria-hidden="true" focusable="false">
+          <path d="M8 0v70M1 62l7 8 7-8" fill="none" stroke="currentColor" stroke-width="1.5"/>
+        </svg>
+        <span class="visually-hidden">Conceptへ進む</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="main" id="main">
+    <section class="concept" id="concept" aria-labelledby="concept-title">
+      <h2 class="section-title" id="concept-title">Concept</h2>
+      <p class="concept__lead">奥日向橋の非日常</p>
+      <div class="concept__body">
+        <p>みずからのなかに答えを求める禅の思想、暗がりに芸術をみいだす陰影礼賛の世界観、伝統にしばられない前衛的姿勢。</p>
+        <p>ほんとうに大切なものは、すべて茶室にありました。</p>
+        <p>杜の間ryokanは、茶室空間を現代へと昇華させた新しいスタイルの旅館です。</p>
+        <p>間接照明がゆらめく茶室空間へ身をおけば、そこは日々の喧騒からはなれた「奥日向橋の非日常」</p>
+        <p>伝統とモダンがとけあう全10室の旅館</p>
+        <p>杜の間ryokan hinatabashi</p>
+      </div>
+    </section>
+
+    <section class="feature" id="stay" aria-labelledby="stay-title">
+      <h2 class="section-title" id="stay-title">Stay</h2>
+      <div class="feature__body">
+        <div class="feature__media">
+          <img class="feature__image js-colorize" src="images/room-tea.jpg" alt="丸窓の向こうに紅葉が広がる茶室。畳の上に鉄瓶をのせた座卓がある" width="640" height="480" loading="lazy" decoding="async">
         </div>
-        <div class="l-main__content">
-            <div class="c-noteBtn">
-                <div class="c-noteBtn__box">
-                    <p class="c-noteBtn__text">新型コロナウイルス感染症への対策について</p>
-                </div>
-            </div>
-            <section class="l-main__concept u-mgTop40">
-                    <h2 class="l-main__title">Concept</h2>
-                    <p class="l-main__conceptText u-mgTop40">奥日本橋の非日常</p>
-                    <p class="l-main__conceptMessage u-mgTop30">みずからのなかに答えを求める禅の思想、<br>
-                        暗がりに芸術をみいだす陰影礼賛の世界観、<br>
-                        伝統にしばられない前衛的姿勢。</p>
-                    <p class="l-main__conceptMessage u-mgTop30">ほんとうに大切なものは、すべて茶室にありました。</p>
-                    <p class="l-main__conceptMessage u-mgTop30">杜の間ryokanは、茶室空間を現代へと昇華させた<br>
-                        新しいスタイルの旅館です。</p>
-                    <p class="l-main__conceptMessage u-mgTop30">間接照明がゆらめく茶室空間へ身をおけば、<br>
-                        そこは日々の喧騒からはなれた「奥日本橋の非日常」</p>
-                    <p class="l-main__conceptMessage u-mgTop30">伝統とモダンがとけあう全１０室の旅館</p>
-                    <p class="l-main__conceptMessage u-mgTop30">杜の間ryokan asakusa</p>
-            </section>
-            <section class="p-content u-pdTop100">
-                <h2 class="p-content__title">Stay</h2>
-                <div class="p-content__box u-mgTop40 js-getHeight1">
-                    <div class="p-content__imgBox">
-                        <img class="p-content__img js-coloring1" src="./images/tyashitu.jpg">
-                    </div>
-                    <div class="p-content__textBox">
-                        <h3 class="p-content__sabTitle">茶室をモチーフにした客室</h3>
-                        <p class="p-content__text u-mgTop30">茶室のように、天井が低くこじんまりとしたお部屋。<br>
-                            徹底的に無駄を削ぎおとしたゆえに、映えるうつくしさ。<br>
-                            それはまるで、現代によみがえった茶室のようです。<br><br>
-                            お節介”なスタッフが、ゆっくりと時間をかけたチェックインで、あなたを非日常へといざなってくれるでしょう</p>
-                        <div class="p-content__linkBox u-mgTop30">
-                            <a class="p-content__link">もっと見る<span class="p-content__arrow"></span></a>
-                        </div>
-                    </div>
-                </div>
-            </section>
-            <section class="p-content u-pdTop100">
-                <h2 class="p-content__title">Relax</h2>
-                <div class="p-content__box u-mgTop40 js-getHeight2">
-                    <div class="p-content__imgBox">
-                        <img class="p-content__img js-coloring2" src="./images/roten.jpg">
-                    </div>
-                    <div class="p-content__textBox">
-                        <h3 class="p-content__sabTitle">スカイツリーの見える貸切露天風呂</h3>
-                        <p class="p-content__text u-mgTop30">最上階には、スカイツリーが望める貸切露天風呂。<br>
-                            どのお部屋にご宿泊いただいてもご利用いただけます。<br><br>
-                            壁がなく植栽にかこまれた檜の露天風呂で、下町風情をかんじながらごゆっくりおくつろぎください。</p>
-                        <div class="p-content__linkBox u-mgTop30">
-                            <a class="p-content__link">もっと見る<span class="p-content__arrow"></span></a>
-                        </div>
-                    </div>
-                </div>
-            </section>
-            <section class="p-content u-pdTop100">
-                <h2 class="p-content__title">Eat</h2>
-                <div class="p-content__box u-mgTop40 js-getHeight3">
-                    <div class="p-content__imgBox">
-                        <img class="p-content__img js-coloring3" src="./images/morning.jpg">
-                    </div>
-                    <div class="p-content__textBox">
-                        <h3 class="p-content__sabTitle">お部屋でたべるryokanの和朝食</h3>
-                        <p class="p-content__text u-mgTop30">ご朝食には、スタッフ手作りの無農薬・天日干し米、野菜がたっぷりはいった具沢山のお味噌汁、三菜をご用意しております。お部屋にてお召しあがりいただけます。</p>
-                        <div class="p-content__linkBox u-mgTop30">
-                            <a class="p-content__link">もっと見る<span class="p-content__arrow"></span></a>
-                        </div>
-                    </div>
-                </div>
-            </section>
-            <section class="p-content u-pdTop100">
-                <h2 class="p-content__title">杜の間ニゴウ</h2>
-                <div class="p-content__box u-mgTop40 js-getHeight4">
-                    <div class="p-content__imgBox">
-                        <img class="p-content__img js-coloring4" src="./images/mise.jpg">
-                    </div>
-                    <div class="p-content__textBox">
-                        <h3 class="p-content__sabTitle">いなりと土瓶蒸しと酒のお店 </h3>
-                        <p class="p-content__text u-mgTop30">2号店はいなりと土瓶蒸しと酒の店「杜の間ニゴウ」<br>
-                            スタッフ手作りの無農薬・天日干し米を一番だしで炊いた揚げで巻きあげた"茶室ニゴウのいなり"や旬の素材をのむ"季節の土瓶蒸し"を、とっておきの酒とあわせて。<br><br>
-                            昼はいなりと土瓶蒸しの昼膳。夜は、和食のおつまみに合わせてナチュラルワインやクラフトビールを。</p>
-                        <div class="p-content__linkBox u-mgTop30">
-                            <a class="p-content__link">もっと見る<span class="p-content__arrow"></span></a>
-                        </div>
-                    </div>
-                </div>
-            </section>
-            <section class="p-content u-pdTop100">
-                    <h2 class="p-content__title">Access</h2>
-                    <div class="p-content__access js-getHeight5">
-                        <div class="p-content__mapBox js-getHeight5">
-                            <iframe class="p-content__map js-coloring5 u-mgTop80" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d25926.337285075!2d139.7499587728696!3d35.6821193!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x60188956345d4085%3A0xcb5f08241b1fc227!2z5pel5pys5qmL6aeF!5e0!3m2!1sja!2sjp!4v1673358092477!5m2!1sja!2sjp" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
-                        </div>
-                        <div class="p-content__textBox u-mgTop40">
-                            <p class="p-content__text u-textAlign">東京メトロ銀座線・東西線 日本橋駅から徒歩10分</p>
-                            <div class="p-content__linkBox u-textAlign u-mgTop30">
-                                <a class="p-content__link">もっと見る<span class="p-content__arrow"></span></a>
-                            </div>
-                        </div>
-                    </div>
-            </section>
-            <div class="c-btn u-mgTop80">
-                <div class="c-btn__box">
-                    <p class="c-btn__text">ご予約/料金</p>
-                </div>
-            </div>
-            <footer class="l-footer">
-                <div class="l-footer__box">
-                    <div class="l-footer__logoBox">
-                        <div class="l-footer__logoImg">
-                            <img class="l-footer__img" src="./images/footer_img.jpg">
-                            <a href="#top"><img class="l-footer__img1" src="./images/arrow_up.jpg"></a>
-                        </div>
-                    </div>
-                    <div class="l-footer__inner u-mgTop30">
-                        <div class="l-footer__address">
-                            <p class="l-footer__addText">000-0000 東京都〇〇区〇〇1-11-11<br>
-                                phone: 99-9999-9999<br>
-                                e-mail: xxx@xxx.com</p>
-                        </div>
-                        <div class="l-footer__listBox">
-                            <ul class="l-footer__list">
-                                <li class="l-footer__listItem">
-                                    <div class="l-footer__listLink"><a>About</a></div>
-                                    <div class="l-footer__listLink"><a>Stay</a></div>
-                                    <div class="l-footer__listLink"><a>Eat</a></div>
-                                    <div class="l-footer__listLink"><a>Relax</a></div>
-                                </li>
-                                <li class="l-footer__listItem">
-                                    <div class="l-footer__listLink"><a>News</a></div>
-                                    <div class="l-footer__listLink"><a>Access</a></div>
-                                    <div class="l-footer__listLink"><a>Recruit</a></div>
-                                    <div class="l-footer__listLink"><a>ご予約 / 料金</a><i class="far fa-clone"></i></div>
-                                </li>
-                                <li class="l-footer__listItem">
-                                    <div class="l-footer__listLink"><a>お問い合わせ</a></div>
-                                    <div class="l-footer__listLink"><a>プライバシーポリシー</a></div>
-                                </li>
-                            </ul>
-                        </div>
-                    </div>
-                    <div class="l-footer__copyLight">
-                        <span>© cya shitsu ryokan</span>
-                    </div>
-                </div>
-            </footer>
+        <div class="feature__text">
+          <h3 class="feature__title">茶室をモチーフにした客室</h3>
+          <p>茶室のように、天井が低くこじんまりとしたお部屋。徹底的に無駄を削ぎおとしたゆえに、映えるうつくしさ。それはまるで、現代によみがえった茶室のようです。</p>
+          <p>「お節介」なスタッフが、ゆっくりと時間をかけたチェックインで、あなたを非日常へといざなってくれるでしょう。</p>
+          <a class="more-link" href="#"><span class="visually-hidden">客室について</span>もっと見る</a>
         </div>
-    </main>
+      </div>
+    </section>
+
+    <section class="feature" id="relax" aria-labelledby="relax-title">
+      <h2 class="section-title" id="relax-title">Relax</h2>
+      <div class="feature__body">
+        <div class="feature__media">
+          <img class="feature__image js-colorize" src="images/bath-open-air.jpg" alt="竹と玉砂利にかこまれた、石づくりの丸い露天風呂" width="640" height="427" loading="lazy" decoding="async">
+        </div>
+        <div class="feature__text">
+          <h3 class="feature__title">空ノ塔の見える貸切露天風呂</h3>
+          <p>最上階には、空ノ塔が望める貸切露天風呂。どのお部屋にご宿泊いただいてもご利用いただけます。</p>
+          <p>壁がなく植栽にかこまれた檜の露天風呂で、下町風情をかんじながらごゆっくりおくつろぎください。</p>
+          <a class="more-link" href="#"><span class="visually-hidden">貸切露天風呂について</span>もっと見る</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="feature" id="eat" aria-labelledby="eat-title">
+      <h2 class="section-title" id="eat-title">Eat</h2>
+      <div class="feature__body">
+        <div class="feature__media">
+          <img class="feature__image js-colorize" src="images/breakfast.jpg" alt="木箱に盛りつけた焼き魚、卵焼き、小鉢と、ご飯の和朝食" width="640" height="427" loading="lazy" decoding="async">
+        </div>
+        <div class="feature__text">
+          <h3 class="feature__title">お部屋でたべるryokanの和朝食</h3>
+          <p>ご朝食には、スタッフ手作りの無農薬・天日干し米、野菜がたっぷりはいった具沢山のお味噌汁、三菜をご用意しております。お部屋にてお召しあがりいただけます。</p>
+          <a class="more-link" href="#"><span class="visually-hidden">和朝食について</span>もっと見る</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="feature" id="nigou" aria-labelledby="nigou-title">
+      <h2 class="section-title" id="nigou-title">杜の間ニゴウ</h2>
+      <div class="feature__body">
+        <div class="feature__media">
+          <img class="feature__image js-colorize" src="images/nigou-storefront.jpg" alt="木造の店先。縁台に野菜がならび、「商い中」の木札が立てかけてある" width="1280" height="853" loading="lazy" decoding="async">
+        </div>
+        <div class="feature__text">
+          <h3 class="feature__title">いなりと土瓶蒸しと酒のお店</h3>
+          <p>2号店はいなりと土瓶蒸しと酒の店「杜の間ニゴウ」。スタッフ手作りの無農薬・天日干し米を一番だしで炊いた揚げで巻きあげた「杜の間ニゴウのいなり」や旬の素材をのむ「季節の土瓶蒸し」を、とっておきの酒とあわせて。</p>
+          <p>昼はいなりと土瓶蒸しの昼膳。夜は、和食のおつまみに合わせてナチュラルワインやクラフトビールを。</p>
+          <a class="more-link" href="#"><span class="visually-hidden">杜の間ニゴウについて</span>もっと見る</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="access" id="access" aria-labelledby="access-title">
+      <h2 class="section-title" id="access-title">Access</h2>
+      <div class="access__map">
+        <svg class="map js-colorize" viewBox="0 0 640 440" width="640" height="440" role="img" aria-labelledby="map-title map-desc">
+          <title id="map-title">杜の間ryokan 周辺の地図</title>
+          <desc id="map-desc">日向橋駅（藤京メトロ金座線・東雲線）を出て、大通りを東へ進み、角を北へ曲がった先に杜の間ryokanがあります。駅から徒歩約10分です。北側には日向川が流れ、北東の方角に空ノ塔があります。</desc>
+
+          <!-- 地面 -->
+          <rect width="640" height="440" fill="#efeeea"/>
+          <!-- 街区 -->
+          <g fill="#e2e0da">
+            <rect x="24" y="160" width="172" height="116" rx="4"/>
+            <rect x="244" y="160" width="202" height="116" rx="4"/>
+            <rect x="494" y="160" width="122" height="116" rx="4"/>
+            <rect x="24" y="324" width="172" height="96" rx="4"/>
+            <rect x="244" y="324" width="202" height="96" rx="4"/>
+            <rect x="494" y="324" width="122" height="96" rx="4"/>
+          </g>
+          <!-- 川 -->
+          <path d="M-10 92 C 120 60, 220 140, 340 104 S 540 54, 650 96" fill="none" stroke="#bccfd8" stroke-width="40"/>
+          <text class="map__label map__label--river" x="560" y="56" fill="#55707c">日向川</text>
+          <!-- 道路 -->
+          <g stroke="#ffffff" stroke-linecap="square" fill="none">
+            <path d="M0 300 H640" stroke-width="24"/>
+            <path d="M220 0 V440" stroke-width="18"/>
+            <path d="M470 0 V440" stroke-width="18"/>
+            <path d="M0 140 H640" stroke-width="12"/>
+          </g>
+          <!-- 橋 -->
+          <g fill="none" stroke="#8a8a8a" stroke-width="2">
+            <path d="M207 74 V128 M233 74 V128"/>
+            <path d="M457 60 V112 M483 60 V112"/>
+          </g>
+          <text class="map__label map__label--small" x="244" y="44" fill="#4a4a4a">日向橋</text>
+
+          <!-- 道順 -->
+          <path d="M248 300 H470 V214" fill="none" stroke="#a8432a" stroke-width="5" stroke-dasharray="12 8" stroke-linejoin="round"/>
+          <text class="map__label map__label--small" x="300" y="334" fill="#7a3220">徒歩10分</text>
+
+          <!-- 駅 -->
+          <g>
+            <rect x="160" y="278" width="120" height="44" rx="6" fill="#333333"/>
+            <text class="map__label map__label--station" x="220" y="308" text-anchor="middle" fill="#ffffff">日向橋駅</text>
+            <circle cx="150" cy="356" r="13" fill="#f39700"/>
+            <text class="map__label map__label--badge" x="150" y="362" text-anchor="middle" fill="#1a1a1a">G</text>
+            <circle cx="180" cy="356" r="13" fill="#0079c2"/>
+            <text class="map__label map__label--badge" x="180" y="362" text-anchor="middle" fill="#ffffff">S</text>
+            <text class="map__label map__label--small" x="200" y="363" fill="#333333">金座線・東雲線</text>
+          </g>
+
+          <!-- 旅館 -->
+          <g>
+            <circle cx="470" cy="196" r="20" fill="#a8432a"/>
+            <use href="#icon-house" x="459" y="185" width="22" height="22" color="#ffffff"/>
+            <rect x="498" y="176" width="136" height="38" rx="4" fill="#ffffff"/>
+            <text class="map__label map__label--strong" x="566" y="203" text-anchor="middle" fill="#a8432a">杜の間ryokan</text>
+          </g>
+
+          <!-- 空ノ塔の方角 -->
+          <g transform="translate(588 112)">
+            <path d="M0 0 l20 -20 M8 -20 h12 v12" fill="none" stroke="#4a4a4a" stroke-width="2"/>
+          </g>
+          <text class="map__label map__label--small" x="626" y="140" text-anchor="end" fill="#4a4a4a">空ノ塔 方面</text>
+
+          <!-- 方位 -->
+          <g transform="translate(44 40)">
+            <path d="M0 -18 L8 6 L0 1 L-8 6 Z" fill="#4a4a4a"/>
+            <text class="map__label map__label--small" x="0" y="28" text-anchor="middle" fill="#4a4a4a">N</text>
+          </g>
+        </svg>
+      </div>
+      <p class="access__text">藤京メトロ金座線・東雲線 日向橋駅から徒歩10分。</p>
+      <p class="access__text">駅を出て大通りを東へ進み、角を北へ曲がった先にございます。</p>
+      <a class="more-link more-link--center" href="#"><span class="visually-hidden">アクセスについて</span>もっと見る</a>
+    </section>
+
+    <div class="reserve">
+      <a class="button" href="#">ご予約 / 料金<span class="visually-hidden">（外部サイト）</span></a>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer__head">
+      <img class="footer__logo" src="images/logo-footer.jpg" alt="杜の間ryokan" width="1000" height="480" loading="lazy" decoding="async">
+      <a class="footer__to-top" href="#top">
+        <svg class="footer__to-top-icon" width="16" height="72" viewBox="0 0 16 72" aria-hidden="true" focusable="false">
+          <path d="M8 72V2M1 10l7-8 7 8" fill="none" stroke="currentColor" stroke-width="1.5"/>
+        </svg>
+        <span class="visually-hidden">ページの先頭へ戻る</span>
+      </a>
+    </div>
+    <div class="footer__body">
+      <address class="footer__address">
+        <p>000-0000 藤京都〇〇区〇〇1-11-11</p>
+        <p>phone: 99-9999-9999</p>
+        <p>e-mail: xxx@xxx.com</p>
+      </address>
+      <nav class="footer__nav" aria-label="フッター">
+        <ul class="footer__nav-list">
+          <li><a class="footer__link" href="#concept">About</a></li>
+          <li><a class="footer__link" href="#stay">Stay</a></li>
+          <li><a class="footer__link" href="#eat">Eat</a></li>
+          <li><a class="footer__link" href="#relax">Relax</a></li>
+        </ul>
+        <ul class="footer__nav-list">
+          <li><a class="footer__link" href="#">News</a></li>
+          <li><a class="footer__link" href="#access">Access</a></li>
+          <li><a class="footer__link" href="#">Recruit</a></li>
+          <li>
+            <a class="footer__link" href="#">ご予約 / 料金<svg class="icon icon--external" width="16" height="16" aria-hidden="true" focusable="false"><use href="#icon-external"/></svg><span class="visually-hidden">（外部サイト）</span></a>
+          </li>
+        </ul>
+        <ul class="footer__nav-list">
+          <li><a class="footer__link" href="#">お問い合わせ</a></li>
+          <li><a class="footer__link" href="#">プライバシーポリシー</a></li>
+        </ul>
+      </nav>
+    </div>
+    <p class="footer__copyright"><small>© 杜の間ryokan</small></p>
+  </footer>
 </body>
 </html>
