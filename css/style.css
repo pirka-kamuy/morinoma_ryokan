@@ -348,18 +348,21 @@
 
   .header__actions {
     display: flex;
-    align-items: stretch;
-    gap: 0.25rem;
+    align-items: center;
+    gap: 0.5rem;
     margin-inline-start: auto;
     align-self: stretch;
   }
 
+  /* 文字はナビと同じ大きさ。枠は高さ 44px（押しやすさの目安）で、文字に合わせた幅にする */
   .header__reserve {
     display: grid;
     place-items: center;
-    min-inline-size: 7.5rem;
-    padding-inline: var(--space-sm);
+    min-block-size: 2.75rem;
+    padding-inline: 1.25em;
     font-size: var(--font-size-base);
+    line-height: 1.4;
+    white-space: nowrap;
     color: #fff;
     text-decoration: none;
     background-color: var(--color-dark);
@@ -415,6 +418,13 @@
     }
   }
 
+  /* 画面の狭いスマホでは、ロゴ・ボタン・三本線が並ぶよう左右の余白だけ詰める */
+  @media (width <= 400px) {
+    .header__reserve {
+      padding-inline: 0.875em;
+    }
+  }
+
   /* ナビを画面のちょうど中央に置く。左右の列を同じ 1fr にし、
      右側の部品が広くて入りきらないときだけ、ナビが少し左に逃げる */
   @media (width > 1050px) {
@@ -440,11 +450,7 @@
 
     .header__actions {
       margin-inline-start: 0;
-    }
-
-    .header__reserve {
-      min-inline-size: 11.25rem;
-      font-size: var(--font-size-md);
+      padding-inline-end: clamp(0.75rem, 2vw, 1.5rem);
     }
 
     .header__menu-button {
@@ -927,7 +933,7 @@
   /* ---------- section title ---------- */
   .section-title {
     font-size: var(--font-size-lg);
-    letter-spacing: 0.08em;
+    letter-spacing: 0.15em;
     text-align: center;
     color: var(--color-text);
   }
